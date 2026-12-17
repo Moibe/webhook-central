@@ -266,6 +266,33 @@
     "repo_url": "https://github.com/Moibe/nexus_poc_svelte"
   },
   {
+    "id": "nexus_back_test",
+    "name": "Biblioratum Back (Test)",
+    "stack": "python",
+    "branch": "test",
+    "owner": "Moibe",
+    "env": "test",
+    "pm2_name": "nexus-back-api-test",
+    "deploy_url": "/hooks/despliegue-nexus_back_test",
+    "app_url": "http://172.10.30.15:8086",
+    "docs_path": "/docs-interno",
+    "repo_url": "https://github.com/Moibe/nexus_back",
+    "merge_url": "/hooks/promover-nexus_back_test"
+  },
+  {
+    "id": "nexus_poc_svelte_test",
+    "name": "Biblioratum Front (Test)",
+    "stack": "svelte",
+    "branch": "test",
+    "owner": "Moibe",
+    "env": "test",
+    "pm2_name": "nexus-front-test",
+    "deploy_url": "/hooks/despliegue-nexus_poc_svelte_test",
+    "app_url": "http://172.10.30.15:3403",
+    "repo_url": "https://github.com/Moibe/nexus_poc_svelte",
+    "merge_url": "/hooks/promover-nexus_poc_svelte_test"
+  },
+  {
     "id": "nexus_back_staging",
     "name": "Biblioratum Back (Staging)",
     "stack": "python",
