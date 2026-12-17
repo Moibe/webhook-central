@@ -6,7 +6,9 @@
 #
 # Si algo falla se detiene ahí; corregido eso, se vuelve a correr y sigue donde iba. No toca dev, staging ni prod: de dev solo LEE los
 # .env, para copiar lo que es igual (SQL Server, Google, correo). Los secretos de Test se crean aquí y nunca se imprimen.
-# Necesita que el DBA haya dado acceso a IA_Nexus_Test a usrNexus, usrNexusDDL y usrNexusLectura, como en IA_Nexus_Staging.
+# La aplicación entra a la base de Test con SU usuario (usrNexusTest), que va en ~/.nexus-sql-test.env (SQLSERVER_USER y
+# SQLSERVER_PASSWORD, chmod 600). usrNexusDDL y usrNexusLectura son los mismos de los otros ambientes. La base debe llegar SIN datos: una
+# copia de dev apunta a los extractores de dev, y borrar o activar algo en Test los tocaría.
 
 set -uo pipefail
 umask 077
@@ -40,7 +42,7 @@ espera() { local i; for i in $(seq 1 40); do curl -s -o /dev/null -m 3 "$1" && r
 
 paso "1/7 · Comprobaciones (no cambian nada)"
 for p in git node npm pm2 python3 openssl curl ss; do command -v "$p" >/dev/null || morir "Falta el programa $p."; done
-for f in "$BACK_DEV/.env" "$FRONT_DEV/.env" "$MONITOR/.env" "$WC/projects/nexus_back_test.conf" "$WC/projects/nexus_poc_svelte_test.conf" "$BASE/.nexus-sql-ddl.env" "$BASE/.nexus-lectura.env"; do
+for f in "$BACK_DEV/.env" "$FRONT_DEV/.env" "$MONITOR/.env" "$WC/projects/nexus_back_test.conf" "$WC/projects/nexus_poc_svelte_test.conf" "$BASE/.nexus-sql-test.env" "$BASE/.nexus-sql-ddl.env" "$BASE/.nexus-lectura.env"; do
     [ -f "$f" ] || morir "No existe $f."
 done
 [ -x "$BACK_DEV/venv/bin/python" ] || morir "No existe el venv de $BACK_DEV."
@@ -54,11 +56,11 @@ for d in "$BACK_DEV" "$FRONT_DEV"; do
     git -C "$d" ls-remote --exit-code --heads origin test >/dev/null 2>&1 || morir "No encuentro la rama test en el repositorio de $d."
 done
 ok "rama test en los dos repositorios"
-(cd "$BACK_DEV" && venv/bin/python - "$BD" "$BACK_DEV/.env" "$BASE/.nexus-sql-ddl.env" "$BASE/.nexus-lectura.env" <<'PY'
-import sys, pyodbc
+(cd "$BACK_DEV" && YA_ARMADO="$BACK/.env" venv/bin/python - "$BD" "$BACK_DEV/.env" "$BASE/.nexus-sql-test.env" "$BASE/.nexus-sql-ddl.env" "$BASE/.nexus-lectura.env" <<'PY'
+import os, sys, pyodbc
 from dotenv import dotenv_values
-bd, *archivos = sys.argv[1:]
-app = dotenv_values(archivos[0]); mal = 0
+bd, dev, *archivos = sys.argv[1:]
+app = dotenv_values(dev); mal = 0
 for a in archivos:
     v = dotenv_values(a); g = lambda k, d="": v.get(k) or app.get(k) or d
     usuario = v.get("SQLSERVER_USER") or "?"
@@ -67,11 +69,15 @@ for a in archivos:
                            f"UID={usuario};PWD={{{(v.get('SQLSERVER_PASSWORD') or '').replace('}', '}}')}}};Encrypt=yes;TrustServerCertificate=yes", timeout=15, readonly=True).cursor()
         falta = [] if usuario == "usrNexusLectura" else [s for s in ("documents", "security", "reference", "nexus", "consulta") if c.execute("SELECT SCHEMA_ID(?)", s).fetchone()[0] is None]
         print(f"  {'❌' if falta else '✅'} {usuario} entra a {bd}" + (f", pero no ve los esquemas {', '.join(falta)}" if falta else "")); mal += bool(falta)
+        if a == archivos[0] and not falta:
+            # Con Test ya armado (su .env existe) tener datos es lo normal; solo se exige vacía la primera vez.
+            con_datos = [t for t in ("users", "tenants", "documents", "documentTypes") if c.execute("SELECT OBJECT_ID(?)", f"nexus.{t}").fetchone()[0] and c.execute(f"SELECT COUNT(*) FROM nexus.{t}").fetchone()[0]]
+            if con_datos and not os.path.exists(os.environ["YA_ARMADO"]): mal += 1; print(f"  ❌ {bd} trae datos de otro ambiente ({', '.join(con_datos)}): el DBA la tiene que vaciar")
     except pyodbc.Error as e:
         mal += 1; print(f"  ❌ {usuario} no entra a {bd}" + (": el DBA todavía no le da acceso" if any(n in str(e) for n in ("18456", "4060", "916")) else f": error {e.args[0]}"))
 sys.exit(1 if mal else 0)
 PY
-) || morir "A la base $BD le faltan permisos. Los pone el DBA, iguales que en IA_Nexus_Staging."
+) || morir "La base $BD todavía no está lista. Eso lo hace el DBA."
 
 if [ "${1:-}" = "revisar" ]; then echo; echo "✅ Todo listo para armar Test. Córrelo otra vez sin «revisar»."; exit 0; fi
 
@@ -88,7 +94,8 @@ paso "3/7 · Configuración (.env)"
 if [ -f "$BACK/.env" ] && [ "$(valor ENVIRONMENT "$BACK/.env")" = "test" ]; then ok "el del back ya estaba"; else
     cp "$BACK_DEV/.env" "$BACK/.env.nuevo" || morir "No se pudo escribir en $BACK."
     n="$BACK/.env.nuevo"
-    { poner "$n" PORT 8086 && poner "$n" SQLSERVER_DB "$BD" && poner "$n" ALMACEN_RUTA "$NAS/documentos-test" &&
+    { poner "$n" PORT 8086 && poner "$n" SQLSERVER_DB "$BD" &&
+      poner "$n" SQLSERVER_USER "$(valor SQLSERVER_USER "$BASE/.nexus-sql-test.env")" && poner "$n" SQLSERVER_PASSWORD "$(valor SQLSERVER_PASSWORD "$BASE/.nexus-sql-test.env")" && poner "$n" ALMACEN_RUTA "$NAS/documentos-test" &&
       poner "$n" FRONT_URL "http://$IP:3403" && poner "$n" NEXUS_API_URL "http://127.0.0.1:8086" &&
       poner "$n" NEXUS_HOSTS_PUBLICOS test-biblioratum-api.buzzword.com.mx &&
       poner "$n" NEXUS_API_KEY "$(openssl rand -hex 32)" && poner "$n" AUTH_JWT_SECRET "$(openssl rand -hex 32)" &&
