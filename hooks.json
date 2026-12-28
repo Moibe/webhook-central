@@ -950,5 +950,257 @@
         "name": "santander_closed"
       }
     ]
+  },
+  {
+    "id": "despliegue-OCR-BACK_dev",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-BACK (dev) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK_dev"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-BACK_test",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-BACK (test) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK_test"
+      }
+    ]
+  },
+  {
+    "id": "promover-OCR-BACK_test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK_test"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-BACK_staging",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-BACK (staging) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK_staging"
+      }
+    ]
+  },
+  {
+    "id": "promover-OCR-BACK_staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK_staging"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-BACK",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-BACK (prod) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK"
+      }
+    ]
+  },
+  {
+    "id": "promover-OCR-BACK",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-BACK"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-FRONT_dev",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-FRONT (dev) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT_dev"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-FRONT_test",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-FRONT (test) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT_test"
+      }
+    ]
+  },
+  {
+    "id": "promover-OCR-FRONT_test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT_test"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-FRONT_staging",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-FRONT (staging) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT_staging"
+      }
+    ]
+  },
+  {
+    "id": "promover-OCR-FRONT_staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT_staging"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-OCR-FRONT",
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de OCR-FRONT (prod) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT"
+      }
+    ]
+  },
+  {
+    "id": "promover-OCR-FRONT",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "OCR-FRONT"
+      }
+    ]
   }
 ]
