@@ -184,10 +184,13 @@ echo "🔄 Step 1/4: Haciendo git pull..."
 # el checkout truena con "pathspec did not match" y el deploy muere reportando
 # git_pull, que despista porque el pull ni siquiera llegó a correr.
 git fetch origin "$PROJECT_BRANCH" --quiet || { echo "❌ Error en git fetch"; exit 1; }
+# Lo que está corriendo se anota ANTES del checkout: al cambiar de rama, el checkout
+# ya deja el código nuevo en disco, y comparar después diría "sin cambios" y dejaría
+# el proceso viejo corriendo, sin dependencias ni reinicio.
+LOCAL_SHA=$(git rev-parse HEAD)
 git checkout "$PROJECT_BRANCH" || { echo "❌ Error en git checkout"; exit 1; }
 
 # Detectar si hay cambios remotos antes de pull
-LOCAL_SHA=$(git rev-parse HEAD)
 REMOTE_SHA=$(git rev-parse "origin/$PROJECT_BRANCH")
 # Docker: siempre se reconstruye (docker compose up -d --build), aunque no haya
 # commits nuevos, porque un cambio de .env/compose también necesita aplicarse.
