@@ -1,0 +1,37 @@
+# GestorDataAdminCoopel: la app (Laravel) y su MySQL. Lo usa scripts/deploy.sh a través de projects/GestorDataAdminCoopel_*.conf,
+# que exporta las variables de abajo. A mano, desde ~/webhook-central:
+#   source projects/GestorDataAdminCoopel_dev.conf && docker compose ps      (o logs -f app, etc.)
+# Cada ambiente usa otro COMPOSE_PROJECT_NAME, así que su base queda en un volumen propio.
+services:
+  app:
+    build:
+      context: ${GC_CHECKOUT:?falta GC_CHECKOUT}
+      dockerfile: ${GC_DOCKER:?falta GC_DOCKER}/Dockerfile
+    restart: always
+    env_file: ${GC_CHECKOUT}/.env
+    ports:
+      - "${GC_PUERTO:?falta GC_PUERTO}:80"
+    # El back de OCR corre fuera de Docker, en este mismo servidor
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Sin puerto publicado: solo la app llega a esta base
+  db:
+    image: mysql:8.4
+    restart: always
+    env_file: ${GC_CHECKOUT}/.env
+    volumes:
+      - datos:/var/lib/mysql
+    healthcheck:
+      # Por TCP: durante la primera inicialización MySQL solo atiende por socket, y ahí todavía no está listo
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" -e 'SELECT 1' \"$$MYSQL_DATABASE\" >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      start_period: 90s
+      retries: 12
+
+volumes:
+  datos:
