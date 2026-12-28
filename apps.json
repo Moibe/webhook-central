@@ -467,7 +467,7 @@
     "id": "OCR-BACK_dev",
     "name": "OCR Back (Dev)",
     "stack": "python",
-    "branch": "dev",
+    "branch": "DEV",
     "owner": "Moibe",
     "env": "dev",
     "pm2_name": "ocr-back-api-dev",
@@ -515,16 +515,15 @@
     "merge_url": "/hooks/promover-OCR-BACK"
   },
   {
-    "id": "OCR-FRONT_dev",
-    "name": "OCR Front (Dev)",
-    "stack": "svelte",
-    "branch": "dev",
+    "id": "GestorDataAdminCoopel_dev",
+    "name": "Gestor Coopel (Dev)",
+    "stack": "docker",
+    "branch": "DEV",
     "owner": "Moibe",
     "env": "dev",
-    "pm2_name": "ocr-front-dev",
-    "deploy_url": "/hooks/despliegue-OCR-FRONT_dev",
+    "deploy_url": "/hooks/despliegue-GestorDataAdminCoopel_dev",
     "app_url": "http://172.10.30.15:3404",
-    "repo_url": "https://github.com/Exodya04/OCR-FRONT"
+    "repo_url": "https://github.com/Exodya04/GestorDataAdminCoopel"
   },
   {
     "id": "OCR-FRONT_test",

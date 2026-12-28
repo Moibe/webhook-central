@@ -1078,14 +1078,14 @@
     ]
   },
   {
-    "id": "despliegue-OCR-FRONT_dev",
+    "id": "despliegue-GestorDataAdminCoopel_dev",
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
-    "response-message": "✅ Despliegue de OCR-FRONT (dev) iniciado",
+    "response-message": "✅ Despliegue de Gestor Coopel (dev) iniciado",
     "pass-arguments-to-command": [
       {
         "source": "string",
-        "name": "OCR-FRONT_dev"
+        "name": "GestorDataAdminCoopel_dev"
       }
     ]
   },
