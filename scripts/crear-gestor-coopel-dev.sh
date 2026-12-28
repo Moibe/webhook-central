@@ -173,7 +173,7 @@ ENV
     pm2 restart webhook-listener >/dev/null && ok "webhook-listener recargado: el botón de desplegar ya funciona"
     echo; echo "✅ Gestor Coopel (Dev) está arriba: http://$IP:$PUERTO"
     echo "   Falta crear el primer usuario del panel (pide nombre, correo y contraseña):"
-    echo "   docker exec -it $(docker compose ps -q app | cut -c1-12) php artisan usuarios:crear"
+    echo "   docker exec -it ${COMPOSE_PROJECT_NAME}-app-1 php artisan usuarios:crear"
 }
 
 case "${1:-}" in
