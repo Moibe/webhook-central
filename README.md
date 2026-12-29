@@ -111,10 +111,28 @@ rm /home/mbriseno/code/mide-chatbot/script_despliegue.sh
    (abrirla en el navegador, un `curl` de prueba, un `OPTIONS`). Con él, lo que no
    sea POST contesta 405 y no hace nada.
 
-3. Reiniciar webhook:
-   ```bash
-   pm2 restart webhook-listener
+3. Agregar entrada en `apps.json`, de donde la UI saca sus renglones (`env` decide la pestaña: `dev`, `test`, `staging` o `prod`):
+   ```json
+   {
+     "id": "<nombre>",
+     "name": "<Nombre visible>",
+     "stack": "python",
+     "branch": "dev",
+     "owner": "Moibe",
+     "env": "dev",
+     "pm2_name": "<nombre-api>",
+     "deploy_url": "/hooks/despliegue-<nombre>",
+     "app_url": "http://172.10.30.15:<puerto>",
+     "repo_url": "https://github.com/Moibe/<nombre>"
+   }
    ```
+
+4. Hacer push y desplegar `webhook-central` desde la UI: actualiza el servidor y
+   reinicia el listener, que solo lee `hooks.json` al arrancar.
+
+5. Primer arranque de la app, a mano y una sola vez (clonar, dependencias, `.env`,
+   `pm2 start` y `pm2 save`): `deploy.sh` solo actualiza una app que ya está en pm2.
+   Ejemplo: `scripts/crear-clasificador-seguimiento.sh`. El Proyecto se le pone en la UI.
 
 ## Refrescar dev con los datos de prod
 
