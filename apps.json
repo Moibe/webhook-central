@@ -449,6 +449,7 @@
     "branch": "prueba-de-vida-produccion",
     "owner": "Alexis",
     "env": "dev",
+    "docker": true,
     "app_url": "http://172.10.30.15:7860",
     "repo_url": "https://github.com/Explicite10/FaceAndVoiceReco",
     "deploy_url": "/hooks/despliegue-FaceAndVoiceReco"
@@ -460,6 +461,7 @@
     "branch": "main",
     "owner": "Alexis",
     "env": "dev",
+    "docker": true,
     "app_url": "http://172.10.30.15:18473",
     "repo_url": "https://github.com/Explicite10/OCR-INE-Santander",
     "deploy_url": "/hooks/despliegue-OCR-INE-Santander"
@@ -471,6 +473,7 @@
     "branch": "main",
     "owner": "Alexis",
     "env": "dev",
+    "docker": true,
     "app_url": "http://172.10.30.15:18620",
     "repo_url": "https://github.com/Explicite10/Chat-Ortografia",
     "deploy_url": "/hooks/despliegue-Chat-Ortografia"
@@ -533,6 +536,7 @@
     "branch": "DEV",
     "owner": "Moibe",
     "env": "dev",
+    "docker": true,
     "deploy_url": "/hooks/despliegue-GestorDataAdminCoopel_dev",
     "app_url": "http://172.10.30.15:3404",
     "repo_url": "https://github.com/Exodya04/GestorDataAdminCoopel"

@@ -130,6 +130,9 @@ rm /home/mbriseno/code/mide-chatbot/script_despliegue.sh
 4. Hacer push y desplegar `webhook-central` desde la UI: actualiza el servidor y
    reinicia el listener, que solo lee `hooks.json` al arrancar.
 
+   Si corre en Docker (`APP_STACK="docker"`), en vez de `pm2_name` lleva `"docker": true`, y su
+   `id` debe ser igual al nombre de su `.conf`: con eso la UI muestra si está prendida y puede apagarla.
+
 5. Primer arranque de la app, a mano y una sola vez (clonar, dependencias, `.env`,
    `pm2 start` y `pm2 save`): `deploy.sh` solo actualiza una app que ya está en pm2.
    Ejemplo: `scripts/crear-clasificador-seguimiento.sh`. El Proyecto se le pone en la UI.
