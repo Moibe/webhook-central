@@ -419,6 +419,18 @@
     "repo_url": "https://github.com/Moibe/rad_view"
   },
   {
+    "id": "clasificador-seguimiento",
+    "name": "Clasificador Seguimiento",
+    "stack": "python",
+    "branch": "dev",
+    "owner": "Moibe",
+    "env": "dev",
+    "pm2_name": "clasificador-seguimiento",
+    "deploy_url": "/hooks/despliegue-clasificador-seguimiento",
+    "app_url": "http://172.10.30.15:8109",
+    "repo_url": "https://github.com/Moibe/clasificador-seguimiento"
+  },
+  {
     "id": "nexus_monitor",
     "name": "Biblioratum Monitor",
     "stack": "svelte",
