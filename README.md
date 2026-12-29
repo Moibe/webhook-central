@@ -95,6 +95,7 @@ rm /home/mbriseno/code/mide-chatbot/script_despliegue.sh
    ```json
    {
      "id": "despliegue-<nombre>",
+     "http-methods": ["POST"],
      "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
      "command-working-directory": "/home/mbriseno/webhook-central",
      "pass-arguments-to-command": [
@@ -105,6 +106,10 @@ rm /home/mbriseno/code/mide-chatbot/script_despliegue.sh
      ]
    }
    ```
+
+   `http-methods` no es opcional: sin él, **cualquier** petición a esa URL despliega
+   (abrirla en el navegador, un `curl` de prueba, un `OPTIONS`). Con él, lo que no
+   sea POST contesta 405 y no hace nada.
 
 3. Reiniciar webhook:
    ```bash

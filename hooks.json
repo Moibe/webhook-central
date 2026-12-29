@@ -21,6 +21,9 @@
   },
   {
     "id": "despliegue-mide-chatbot",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de mide-chatbot iniciado",
@@ -33,6 +36,9 @@
   },
   {
     "id": "despliegue-mide-chatbot-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de mide-chatbot (dev) iniciado",
@@ -45,6 +51,9 @@
   },
   {
     "id": "despliegue-document-ai",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de document_ai iniciado",
@@ -57,6 +66,9 @@
   },
   {
     "id": "despliegue-document-ai-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de document_ai (dev) iniciado",
@@ -95,6 +107,9 @@
   },
   {
     "id": "despliegue-notificaciones-twilio",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de notificaciones_twilio iniciado",
@@ -107,6 +122,9 @@
   },
   {
     "id": "despliegue-svelte-mide",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de svelte_mide iniciado",
@@ -119,6 +137,9 @@
   },
   {
     "id": "despliegue-webhook-central-ui",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de webhook-central-ui iniciado",
@@ -131,6 +152,9 @@
   },
   {
     "id": "despliegue-constructor-agente-rag",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de constructor-agente-rag iniciado",
@@ -143,6 +167,9 @@
   },
   {
     "id": "despliegue-constructor-agente-rag-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de constructor-agente-rag (dev) iniciado",
@@ -245,6 +272,9 @@
   },
   {
     "id": "despliegue-buzzword-agentes-ui",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de buzzword-agentes-ui iniciado",
@@ -257,6 +287,9 @@
   },
   {
     "id": "despliegue-buzzword-agentes-ui-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de buzzword-agentes-ui (dev) iniciado",
@@ -295,6 +328,9 @@
   },
   {
     "id": "despliegue-host-asistentes",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de host-asistentes iniciado",
@@ -307,6 +343,9 @@
   },
   {
     "id": "despliegue-host-asistentes-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de host-asistentes (dev) iniciado",
@@ -345,6 +384,9 @@
   },
   {
     "id": "despliegue-sandbox_mensajes",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de sandbox_mensajes iniciado",
@@ -357,6 +399,9 @@
   },
   {
     "id": "despliegue-infra-timelapse",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de infra-timelapse iniciado",
@@ -369,6 +414,9 @@
   },
   {
     "id": "despliegue-shape-up",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de shape_up iniciado",
@@ -407,6 +455,9 @@
   },
   {
     "id": "despliegue-shape-up-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de shape_up (dev) iniciado",
@@ -419,6 +470,9 @@
   },
   {
     "id": "despliegue-nexus_back",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_back iniciado",
@@ -431,6 +485,9 @@
   },
   {
     "id": "despliegue-nexus_poc_svelte",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_poc_svelte iniciado",
@@ -443,6 +500,9 @@
   },
   {
     "id": "despliegue-webhook-central",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de webhook-central iniciado",
@@ -455,6 +515,9 @@
   },
   {
     "id": "despliegue-santander_ia",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de santander_ia iniciado",
@@ -467,6 +530,9 @@
   },
   {
     "id": "despliegue-santander_ia_dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de santander_ia (dev) iniciado",
@@ -583,6 +649,9 @@
   },
   {
     "id": "despliegue-nexus_back_dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_back (dev) iniciado",
@@ -595,6 +664,9 @@
   },
   {
     "id": "despliegue-nexus_poc_svelte_dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_poc_svelte (dev) iniciado",
@@ -607,6 +679,9 @@
   },
   {
     "id": "despliegue-inventario-ti",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de inventario-ti iniciado",
@@ -645,6 +720,9 @@
   },
   {
     "id": "despliegue-rad_view",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de rad_view (prod) iniciado",
@@ -657,6 +735,9 @@
   },
   {
     "id": "despliegue-rad_view-dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de rad_view (dev) iniciado",
@@ -669,6 +750,9 @@
   },
   {
     "id": "despliegue-nexus_monitor",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_monitor iniciado",
@@ -681,6 +765,9 @@
   },
   {
     "id": "despliegue-FaceAndVoiceReco",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de FaceAndVoiceReco iniciado",
@@ -727,6 +814,9 @@
   },
   {
     "id": "despliegue-OCR-INE-Santander",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-INE-Santander iniciado",
@@ -739,6 +829,9 @@
   },
   {
     "id": "despliegue-Chat-Ortografia",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de Chat-Ortografia iniciado",
@@ -751,6 +844,9 @@
   },
   {
     "id": "despliegue-nexus_back_test",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_back (test) iniciado",
@@ -789,6 +885,9 @@
   },
   {
     "id": "despliegue-nexus_poc_svelte_test",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_poc_svelte (test) iniciado",
@@ -827,6 +926,9 @@
   },
   {
     "id": "despliegue-nexus_back_staging",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_back (staging) iniciado",
@@ -865,6 +967,9 @@
   },
   {
     "id": "despliegue-nexus_poc_svelte_staging",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de nexus_poc_svelte (staging) iniciado",
@@ -903,6 +1008,9 @@
   },
   {
     "id": "despliegue-santander_closed",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de santander_closed iniciado",
@@ -915,6 +1023,9 @@
   },
   {
     "id": "despliegue-santander_closed_dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de santander_closed (dev) iniciado",
@@ -953,6 +1064,9 @@
   },
   {
     "id": "despliegue-OCR-BACK_dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-BACK (dev) iniciado",
@@ -965,6 +1079,9 @@
   },
   {
     "id": "despliegue-OCR-BACK_test",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-BACK (test) iniciado",
@@ -1003,6 +1120,9 @@
   },
   {
     "id": "despliegue-OCR-BACK_staging",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-BACK (staging) iniciado",
@@ -1041,6 +1161,9 @@
   },
   {
     "id": "despliegue-OCR-BACK",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-BACK (prod) iniciado",
@@ -1079,6 +1202,9 @@
   },
   {
     "id": "despliegue-GestorDataAdminCoopel_dev",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de Gestor Coopel (dev) iniciado",
@@ -1091,6 +1217,9 @@
   },
   {
     "id": "despliegue-OCR-FRONT_test",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-FRONT (test) iniciado",
@@ -1129,6 +1258,9 @@
   },
   {
     "id": "despliegue-OCR-FRONT_staging",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-FRONT (staging) iniciado",
@@ -1167,6 +1299,9 @@
   },
   {
     "id": "despliegue-OCR-FRONT",
+    "http-methods": [
+      "POST"
+    ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
     "response-message": "✅ Despliegue de OCR-FRONT (prod) iniciado",
