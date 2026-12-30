@@ -162,7 +162,9 @@ ENV
     }
     bash "$WC/scripts/deploy.sh" "$ID" >>"$log" 2>&1 </dev/null || { tail -n 15 "$log"; regresar "La app nueva no levantó: revisa $log"; }
     espera "http://127.0.0.1:$PUERTO/up" || regresar "La app nueva no contesta en el $PUERTO: revisa $log"
-    local r; for r in / /login /escaner; do [ "$(codigo "http://127.0.0.1:$PUERTO$r")" = "200" ] || regresar "La app nueva falla en $r."; done
+    local r; for r in / /login; do [ "$(codigo "http://127.0.0.1:$PUERTO$r")" = "200" ] || regresar "La app nueva falla en $r."; done
+    # Para escanear hay que iniciar sesión: sin ella, el escáner manda al login
+    [ "$(codigo "http://127.0.0.1:$PUERTO/escaner")" = "302" ] || regresar "La app nueva falla en /escaner."
     ok "contesta en el $PUERTO: inicio, login y escáner"
 
     paso "5/5 · Guardar"
@@ -172,8 +174,8 @@ ENV
     fi
     pm2 restart webhook-listener >/dev/null && ok "webhook-listener recargado: el botón de desplegar ya funciona"
     echo; echo "✅ Gestor Coopel (Dev) está arriba: http://$IP:$PUERTO"
-    echo "   Falta crear el primer usuario del panel (pide nombre, correo y contraseña):"
-    echo "   docker exec -it ${COMPOSE_PROJECT_NAME}-app-1 php artisan usuarios:crear"
+    echo "   Falta crear el primer usuario (pide nombre, correo y contraseña). Para escanear también se necesita cuenta:"
+    echo "   docker exec -it ${COMPOSE_PROJECT_NAME}-app-1 php artisan usuarios:crear --panel"
 }
 
 case "${1:-}" in
