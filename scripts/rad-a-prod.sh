@@ -87,6 +87,8 @@ PREVIO="$(git -C "$RAD" rev-parse HEAD)"
 if ! promover_y_desplegar document_ai "$RAD" "$RAD_ENSAYADO"; then
     volver "$RAD" "$PREVIO" document-ai-api; morir "Falló el despliegue y se regresó a la versión anterior: revisa $LOG"
 fi
+# Si main ya estaba desplegada, deploy.sh no reinicia, y el .env solo se lee al arrancar.
+[ "$(git -C "$RAD" rev-parse HEAD)" != "$PREVIO" ] || pm2 restart document-ai-api >/dev/null || morir "No se pudo reiniciar document-ai-api."
 espera "$RAD_URL/health"; DESPUES="$(sin_llave)"
 if [ "$DESPUES" != "$ANTES" ]; then
     volver "$RAD" "$PREVIO" document-ai-api; espera "$RAD_URL/health"
