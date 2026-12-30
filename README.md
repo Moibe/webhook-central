@@ -135,7 +135,8 @@ rm /home/mbriseno/code/mide-chatbot/script_despliegue.sh
 
 5. Primer arranque de la app, a mano y una sola vez (clonar, dependencias, `.env`,
    `pm2 start` y `pm2 save`): `deploy.sh` solo actualiza una app que ya está en pm2.
-   Ejemplo: `scripts/crear-clasificador-seguimiento.sh`. El Proyecto se le pone en la UI.
+   Ejemplo: `scripts/crear-clasificador-seguimiento.sh` o, para sumarle
+   ambientes a apps que ya existen, `scripts/crear-ambientes-rad.sh`. El Proyecto se le pone en la UI.
 
 ## Refrescar dev con los datos de prod
 

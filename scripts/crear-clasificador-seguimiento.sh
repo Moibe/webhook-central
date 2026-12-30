@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala por primera vez clasificador-seguimiento (proyecto RAD, solo Dev, puerto 8109) en este servidor. Se corre UNA vez, a mano:
+# Instala por primera vez clasificador-seguimiento de Prod (proyecto RAD, puerto 8109; los otros ambientes, con crear-ambientes-rad.sh) en este servidor. Se corre UNA vez, a mano:
 #
 #   bash ~/webhook-central/scripts/crear-clasificador-seguimiento.sh
 #

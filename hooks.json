@@ -80,6 +80,88 @@
     ]
   },
   {
+    "id": "despliegue-document-ai-test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de document_ai (test) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "document_ai-test"
+      }
+    ]
+  },
+  {
+    "id": "promover-document-ai-test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "document_ai-test"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-document-ai-staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de document_ai (staging) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "document_ai-staging"
+      }
+    ]
+  },
+  {
+    "id": "promover-document-ai-staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "document_ai-staging"
+      }
+    ]
+  },
+  {
     "id": "promover-document-ai",
     "http-methods": [
       "POST"
@@ -749,17 +831,222 @@
     ]
   },
   {
+    "id": "despliegue-rad_view-test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de rad_view (test) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "rad_view-test"
+      }
+    ]
+  },
+  {
+    "id": "promover-rad_view-test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "rad_view-test"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-rad_view-staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de rad_view (staging) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "rad_view-staging"
+      }
+    ]
+  },
+  {
+    "id": "promover-rad_view-staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "rad_view-staging"
+      }
+    ]
+  },
+  {
     "id": "despliegue-clasificador-seguimiento",
     "http-methods": [
       "POST"
     ],
     "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
     "command-working-directory": "/home/mbriseno/webhook-central",
-    "response-message": "✅ Despliegue de clasificador-seguimiento iniciado",
+    "response-message": "✅ Despliegue de clasificador-seguimiento (prod) iniciado",
     "pass-arguments-to-command": [
       {
         "source": "string",
         "name": "clasificador-seguimiento"
+      }
+    ]
+  },
+  {
+    "id": "promover-clasificador-seguimiento",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "clasificador-seguimiento"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-clasificador-seguimiento-dev",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de clasificador-seguimiento (dev) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "clasificador-seguimiento-dev"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-clasificador-seguimiento-test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de clasificador-seguimiento (test) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "clasificador-seguimiento-test"
+      }
+    ]
+  },
+  {
+    "id": "promover-clasificador-seguimiento-test",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "clasificador-seguimiento-test"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-clasificador-seguimiento-staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de clasificador-seguimiento (staging) iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "clasificador-seguimiento-staging"
+      }
+    ]
+  },
+  {
+    "id": "promover-clasificador-seguimiento-staging",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/promote.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "name": "Access-Control-Allow-Origin",
+        "value": "*"
+      }
+    ],
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "clasificador-seguimiento-staging"
       }
     ]
   },
