@@ -178,6 +178,23 @@ dev queda como estaba. Evento con `"kind": "refresh-undo"`; hook
 `deshacer-refresco-<id-dev>` (los mismos argumentos que el de refrescar más el
 string `deshacer`) y `"refresh_undo_url"` en `apps.json`.
 
+## Con qué lee el Gestor Coopel: RAD o el OCR
+
+El switch de Scanner Monitor llama a `scripts/motor.sh` por dos hooks. Los dos llevan el token de `.motor_token` en la cabecera `X-Motor-Token`:
+
+- `GET /hooks/motor-estado?id=GestorDataAdminCoopel_dev`: con cuál lee, si los dos están listos y los últimos cambios.
+- `POST /hooks/motor?id=GestorDataAdminCoopel_dev&motor=rad` (u `ocr`): lo cambia.
+
+No se toca ni el repo ni el `.env` del Gestor. El motor elegido queda en `.motor_GestorDataAdminCoopel_dev`; si dice `ocr`, su `.conf` suma
+`docker/gestor-coopel/motor-ocr.yml`, que deja vacía la llave de RAD, y los despliegues lo respetan. Si ese archivo no existe, manda el `.env`.
+Cambiar vuelve a crear solo el contenedor de la app: el escáner no contesta por unos segundos. Si el motor nuevo no arranca, regresa solo al anterior.
+
+A mano, si Scanner Monitor no está disponible:
+
+```bash
+cd ~/webhook-central && MOTOR_TOKEN="$(cat .motor_token)" scripts/motor.sh GestorDataAdminCoopel_dev ocr
+```
+
 ## Verificar que funciona
 
 ```bash

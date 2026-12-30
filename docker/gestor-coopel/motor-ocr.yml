@@ -1,0 +1,6 @@
+# Se suma a compose.yml cuando el motor elegido es el OCR (ver GC_MOTOR en projects/GestorDataAdminCoopel_*.conf).
+# Sin llave de RAD, el Gestor lee con el OCR. Su .env no se toca: la llave sigue ahí para cuando se regrese a RAD.
+services:
+  app:
+    environment:
+      RAD_API_KEY: ""

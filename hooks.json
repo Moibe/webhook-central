@@ -1081,6 +1081,92 @@
     ]
   },
   {
+    "id": "motor-estado",
+    "http-methods": [
+      "GET"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/motor.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "pass-arguments-to-command": [
+      {
+        "source": "url",
+        "name": "id"
+      },
+      {
+        "source": "string",
+        "name": "estado"
+      }
+    ],
+    "pass-environment-to-command": [
+      {
+        "source": "header",
+        "name": "X-Motor-Token",
+        "envname": "MOTOR_TOKEN"
+      }
+    ],
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ]
+  },
+  {
+    "id": "motor",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/motor.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "pass-arguments-to-command": [
+      {
+        "source": "url",
+        "name": "id"
+      },
+      {
+        "source": "url",
+        "name": "motor"
+      }
+    ],
+    "pass-environment-to-command": [
+      {
+        "source": "header",
+        "name": "X-Motor-Token",
+        "envname": "MOTOR_TOKEN"
+      },
+      {
+        "source": "header",
+        "name": "X-Motor-Quien",
+        "envname": "MOTOR_QUIEN"
+      }
+    ],
+    "response-headers": [
+      {
+        "name": "Content-Type",
+        "value": "application/json"
+      }
+    ]
+  },
+  {
+    "id": "despliegue-scanner-monitor",
+    "http-methods": [
+      "POST"
+    ],
+    "execute-command": "/home/mbriseno/webhook-central/scripts/deploy.sh",
+    "command-working-directory": "/home/mbriseno/webhook-central",
+    "response-message": "✅ Despliegue de Scanner Monitor iniciado",
+    "pass-arguments-to-command": [
+      {
+        "source": "string",
+        "name": "scanner-monitor"
+      }
+    ]
+  },
+  {
     "id": "power",
     "http-methods": [
       "POST"

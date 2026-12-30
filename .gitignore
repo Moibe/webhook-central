@@ -24,5 +24,8 @@ Thumbs.db
 # Token del hook power
 .power_token
 
+# Switch de Scanner Monitor: su token y el motor elegido de cada app
+.motor_*
+
 # Respaldos manuales
 *.bak.*
