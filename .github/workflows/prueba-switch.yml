@@ -1,0 +1,40 @@
+# Arma en limpio lo mismo que hay en el servidor (esta central, el Gestor Coopel con su base y Scanner Monitor) y mueve de verdad el switch entre
+# RAD y el OCR. La prueba está en Moibe/scanner-monitor, carpeta prueba/. No toca el servidor. Tarda unos minutos: corre cuando cambia algo que
+# afecta al switch, o a mano desde Actions.
+name: Prueba del switch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/motor.sh
+      - scripts/deploy.sh
+      - scripts/crear-scanner-monitor.sh
+      - docker/gestor-coopel/**
+      - projects/GestorDataAdminCoopel_dev.conf
+      - projects/scanner-monitor.conf
+      - .github/workflows/prueba-switch.yml
+permissions:
+  contents: read
+jobs:
+  switch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HOME: /home/mbriseno # los scripts y hooks usan las rutas del servidor
+    steps:
+      - run: sudo mkdir -p "$HOME/code" && sudo chown -R "$(id -u):$(id -g)" "$HOME"
+      - uses: actions/checkout@v5
+        with:
+          repository: Moibe/scanner-monitor
+          ref: dev
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20.20.2 # la del servidor
+      - run: bash prueba/armar.sh
+      - run: node prueba/switch.mjs
+      - if: failure()
+        run: |
+          tail -n 80 "$HOME/webhook-central/logs/motor.log" || true
+          tail -n 60 /tmp/webhook.log || true
+          docker ps -a
