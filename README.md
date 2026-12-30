@@ -189,6 +189,9 @@ No se toca ni el repo ni el `.env` del Gestor. El motor elegido queda en `.motor
 `docker/gestor-coopel/motor-ocr.yml`, que deja vacía la llave de RAD, y los despliegues lo respetan. Si ese archivo no existe, manda el `.env`.
 Cambiar vuelve a crear solo el contenedor de la app: el escáner no contesta por unos segundos. Si el motor nuevo no arranca, regresa solo al anterior.
 
+Cuando cambia algo de esto, GitHub Actions corre «Prueba del switch»: arma en limpio esta central, el Gestor y Scanner Monitor, y lo mueve de verdad.
+No toca el servidor. También se corre a mano desde la pestaña Actions.
+
 A mano, si Scanner Monitor no está disponible:
 
 ```bash
