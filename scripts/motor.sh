@@ -116,47 +116,26 @@ anotar() { printf '%s\n' "$1" > "$GC_MOTOR.nuevo" && mv "$GC_MOTOR.nuevo" "$GC_M
 # El .conf se vuelve a cargar porque de él sale si va o no el compose del OCR.
 levantar() { ( source "$CONF"; docker compose up -d --no-deps --no-build --timeout 60 app ) >>"$DETALLE" 2>&1 </dev/null; }
 
-# Con qué dice el propio Gestor que lee, en su página pública: con RAD lee varios documentos a la vez y con el OCR, de uno en uno.
-# «?» si contesta pero la página ya no lo dice; vacío si no contesta.
-dice() {
-    curl -fsS -m 5 "http://127.0.0.1:$GC_PUERTO/escaner" 2>/dev/null | python3 -c '
-import html, json, re, sys
-pagina = sys.stdin.read()
-en_script = re.search(r"<script[^>]*data-page=[^>]*>(.*?)</script>", pagina, re.S)
-en_atributo = re.search(r"data-page=\"([^\"]*)\"", pagina)
-try:
-    datos = en_script.group(1) if en_script else html.unescape(en_atributo.group(1))
-    print("rad" if json.loads(datos)["props"]["parallel"] > 1 else "ocr")
-except Exception:
-    print("?" if pagina.strip() else "")
-'
-}
-
-# leyendo_con rad|ocr: espera a que la app vuelva y comprueba que lea con ese motor
+# leyendo_con rad|ocr: espera a que la app vuelva a contestar y comprueba que su contenedor sea el de ese motor. Sin sesión, el escáner contesta
+# mandando al login: con eso basta para saber que ya está arriba.
 leyendo_con() {
-    local limite=$((SECONDS + ESPERA)) d
-    while [ "$SECONDS" -lt "$limite" ]; do
-        d="$(dice)"
-        case "$d" in
-            "$1") return 0 ;;
-            "?") mirar && [ "$MOTOR" = "$1" ]; return ;;
-            "") sleep 1 ;;
-            *) echo "la página dice que lee con $d y se pidió $1" >>"$DETALLE"; return 1 ;;
-        esac
+    local limite=$((SECONDS + ESPERA))
+    until curl -fsS -m 5 -o /dev/null "http://127.0.0.1:$GC_PUERTO/escaner" 2>/dev/null; do
+        [ "$SECONDS" -lt "$limite" ] || { echo "no contestó en $ESPERA s" >>"$DETALLE"; return 1; }
+        sleep 1
     done
-    echo "no contestó en $ESPERA s" >>"$DETALLE"
-    return 1
+    mirar && [ "$MOTOR" = "$1" ] || { echo "contesta, pero su contenedor no lee con $1" >>"$DETALLE"; return 1; }
 }
 
-# Si hay una versión construida y sin desplegar, volver a crear el contenedor la estrenaría sin sus migraciones. Se comparan las capas y no el
-# id, que puede cambiar aunque el código sea el mismo.
-capas() { docker image inspect -f '{{json .RootFS.Layers}}' "$(docker inspect -f "$1" "$CONT" 2>>"$DETALLE")" 2>>"$DETALLE"; }
-misma_version() {
-    local corre hay
-    corre="$(capas '{{.Image}}')"
-    hay="$(capas '{{.Config.Image}}')"
-    [ -z "$corre" ] || [ -z "$hay" ] || [ "$corre" = "$hay" ]
-}
+# Si hay una versión construida y sin desplegar, volver a crear el contenedor la estrenaría sin sus migraciones. Se nota en que la imagen es más
+# nueva que el contenedor: volver a construir lo mismo no le cambia la fecha (tampoco a una versión que ya se había construido antes, que es la
+# única que se le escapa). No se comparan las imágenes porque Docker 29 borra la anterior.
+sin_desplegar() {
+    local imagen contenedor
+    imagen="$(docker image inspect -f '{{.Created}}' "$(docker inspect -f '{{.Config.Image}}' "$CONT")")" &&
+        contenedor="$(docker inspect -f '{{.Created}}' "$CONT")" || return 0
+    [ "$(date -d "$imagen" +%s%N)" -gt "$(date -d "$contenedor" +%s%N)" ]
+} 2>>"$DETALLE"
 
 # registrar true|false segundos [error]
 registrar() {
@@ -183,7 +162,7 @@ cambiar() {
     if [ "$de" != "$PEDIDO" ]; then
         motivo="$(problema "$PEDIDO")"
         [ -z "$motivo" ] || falla "No se cambió nada: $motivo."
-        misma_version || falla "No se cambió nada: hay una versión del Gestor construida y sin desplegar. Despliégala primero."
+        sin_desplegar && falla "No se cambió nada: hay una versión del Gestor construida y sin desplegar. Despliégala primero."
 
         printf '\n== %s · de %s a %s\n' "$(date -u +%FT%TZ)" "$de" "$PEDIDO" >>"$DETALLE"
         anotar "$PEDIDO" 2>>"$DETALLE" || falla "No se cambió nada: no se pudo anotar el motor elegido (detalle en logs/motor.log)."
