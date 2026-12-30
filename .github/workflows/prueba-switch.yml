@@ -18,7 +18,7 @@ permissions:
   contents: read
 jobs:
   switch:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       HOME: /home/mbriseno # los scripts y hooks usan las rutas del servidor
